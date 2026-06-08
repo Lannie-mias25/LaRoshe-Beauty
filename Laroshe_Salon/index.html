@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laroshe Beauty - Premium Manicure & Pedicure Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d4a574;
+            --dark: #1a1a1a;
+            --light: #f8f6f3;
+            --accent: #e8d4c4;
+            --text: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: var(--text);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Allura', cursive;
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: 0px;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 100px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-family: 'Lora', serif;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        .cta-button:hover {
+            background: #e8d4c4;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .cta-button.whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+        }
+
+        .cta-button.whatsapp:hover {
+            background: #20ba5a;
+        }
+
+        .cta-button.location {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+        }
+
+        .cta-button.location:hover {
+            background: #ee5a52;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .gallery .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            height: 300px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 26, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay p {
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gallery-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--dark);
+            color: white;
+            padding: 80px 2rem;
+        }
+
+        .pricing .section-title {
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .pricing .section-title::after {
+            background: var(--primary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--primary);
+            padding: 2.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            background: rgba(212, 165, 116, 0.1);
+            transform: scale(1.05);
+        }
+
+        .price-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            line-height: 2;
+        }
+
+        .price-card li::before {
+            content: '✓ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 80px 2rem;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .booking .section-title {
+            margin-bottom: 3rem;
+        }
+
+        .booking-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .location-info {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .location-info h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .location-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-family: 'Lora', serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .pricing-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-buttons,
+            .booking-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Laroshe Beauty</div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Nails, Elevated</h1>
+            <p class="subtitle">Premium manicures and pedicures designed for you</p>
+            <div>
+                <a href="#gallery" class="cta-button">View Our Work</a>
+                <a href="#booking" class="cta-button secondary">Book Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Classic Manicure" class="service-image">
+                <div class="service-content">
+                    <h3>Classic Manicure</h3>
+                    <p>Professional nail shaping, cuticle care, and a beautiful polish of your choice. Perfect for everyday elegance.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Gel Manicure" class="service-image">
+                <div class="service-content">
+                    <h3>Gel Manicure</h3>
+                    <p>Long-lasting, high-shine gel polish that keeps your nails beautiful for up to 3 weeks with chip-free perfection.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Nail Art" class="service-image">
+                <div class="service-content">
+                    <h3>Nail Art</h3>
+                    <p>Custom designs and creative nail art to express your unique style. From subtle accents to bold statements.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Pedicure" class="service-image">
+                <div class="service-content">
+                    <h3>Pedicure</h3>
+                    <p>Relaxing foot care with exfoliation, massage, and your choice of polish. Leave feeling pampered and refreshed.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Gel Pedicure" class="service-image">
+                <div class="service-content">
+                    <h3>Gel Pedicure</h3>
+                    <p>Long-lasting gel pedicure with the same relaxation and care. Perfect for keeping your feet looking flawless.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=300&fit=crop" alt="Special Occasions" class="service-image">
+                <div class="service-content">
+                    <h3>Special Occasions</h3>
+                    <p>Bridal and event-ready nail designs. Let us make your special day even more beautiful.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <h2 class="section-title">Our Portfolio</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/nail1.jpg" alt="Nail Design 1">
+                <div class="gallery-overlay">
+                    <p>Elegant Design</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/nail2.jpg" alt="Nail Design 2">
+                <div class="gallery-overlay">
+                    <p>Gel Manicure</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/nail3.jpg" alt="Nail Design 3">
+                <div class="gallery-overlay">
+                    <p>Custom Art</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/nail4.jpg" alt="Nail Design 4">
+                <div class="gallery-overlay">
+                    <p>Pedicure</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/nail5.jpg" alt="Nail Design 5">
+                <div class="gallery-overlay">
+                    <p>Premium Design</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/nail6.jpg" alt="Nail Design 6">
+                <div class="gallery-overlay">
+                    <p>Art Masterpiece</p>
+                </div>
+            </div>
+        </div>
+        <div class="gallery-buttons">
+            <a href="#booking" class="cta-button">Get This Design</a>
+            <a href="#booking" class="cta-button secondary">Book Appointment</a>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Pricing</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Manicure</h3>
+                <div class="price">R250</div>
+                <ul>
+                    <li>Nail shaping</li>
+                    <li>Cuticle care</li>
+                    <li>Polish application</li>
+                    <li>Hand massage</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Gel Manicure</h3>
+                <div class="price">R350</div>
+                <ul>
+                    <li>Gel polish</li>
+                    <li>3-week wear</li>
+                    <li>Chip-free finish</li>
+                    <li>Hand massage</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Pedicure</h3>
+                <div class="price">R300</div>
+                <ul>
+                    <li>Foot soak</li>
+                    <li>Exfoliation</li>
+                    <li>Nail care</li>
+                    <li>Foot massage</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Gel Pedicure</h3>
+                <div class="price">R400</div>
+                <ul>
+                    <li>Gel polish</li>
+                    <li>3-week wear</li>
+                    <li>Luxury foot care</li>
+                    <li>Extended massage</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Nail Art</h3>
+                <div class="price">+R100</div>
+                <ul>
+                    <li>Design consultation</li>
+                    <li>Custom artwork</li>
+                    <li>Premium details</li>
+                    <li>Your creativity</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>Combo Packages</h3>
+                <div class="price">R500+</div>
+                <ul>
+                    <li>Mani + pedi combo</li>
+                    <li>Bridal packages</li>
+                    <li>Group discounts</li>
+                    <li>Ask for details</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <h2 class="section-title">Book Now</h2>
+        <p style="margin-bottom: 2rem; font-size: 1.1rem;">Ready to get beautiful nails? Contact us via WhatsApp or visit us!</p>
+        
+        <div class="booking-buttons">
+            <a href="https://wa.me/27XXXXXXXXXX?text=Hi%20Laroshe%20Beauty!%20I%20would%20like%20to%20book%20an%20appointment%20for%20a%20nail%20service." class="cta-button whatsapp" target="_blank">WhatsApp Booking</a>
+            <a href="https://www.google.com/maps/search/Phalaborwa+Limpopo+South+Africa" class="cta-button location" target="_blank">Live Location</a>
+        </div>
+
+        <div class="location-info">
+            <h3>Visit Us</h3>
+            <p><strong>Laroshe Beauty Studio</strong></p>
+            <p>Phalaborwa, Limpopo<br>South Africa</p>
+            <p><strong>Hours:</strong><br>Monday - Friday: 10am - 7pm<br>Saturday: 10am - 6pm<br>Sunday: Closed</p>
+            <p><strong>Phone:</strong> <a href="tel:+27XXXXXXXXXX" style="color: var(--primary); text-decoration: none;">+27 XXX XXX XXXX</a></p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h2>Let's Connect</h2>
+                <div class="contact-item">
+                    <strong>📍 Location</strong>
+                    Phalaborwa, Limpopo<br>
+                    South Africa
+                </div>
+                <div class="contact-item">
+                    <strong>📞 Phone</strong>
+                    <a href="tel:+27XXXXXXXXXX" style="color: var(--text); text-decoration: none;">+27 XXX XXX XXXX</a>
+                </div>
+                <div class="contact-item">
+                    <strong>💬 WhatsApp</strong>
+                    <a href="https://wa.me/27XXXXXXXXXX" style="color: var(--text); text-decoration: none;" target="_blank">Chat with us</a>
+                </div>
+                <div class="contact-item">
+                    <strong>🕐 Hours</strong>
+                    Monday - Friday: 10am - 7pm<br>
+                    Saturday: 10am - 6pm<br>
+                    Sunday: Closed
+                </div>
+            </div>
+            <form class="contact-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Preferred Service</label>
+                    <input type="text" id="service" name="service" placeholder="e.g., Gel Manicure">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="cta-button">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Laroshe Beauty. All rights reserved. | Crafted with love ✨</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Thank you, ${name}! We'll get back to you soon.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
